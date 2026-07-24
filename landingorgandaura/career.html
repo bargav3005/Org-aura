@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Org and Aura | Careers</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <header>
+            <a href="index.html" class="logo"
+                ><img src="logo.png" alt="Org & Aura Logo"
+            /></a>
+            <nav>
+                <a href="index.html">HOME</a>
+
+                <div class="dropdown">
+                    <span class="dropbtn">PRODUCT ▾</span>
+                    <div class="dropdown-content">
+                        <a href="product.html">The Sandi Machine</a>
+                        <a href="vending-machine.html">The Vending Machine</a>
+                    </div>
+                </div>
+
+                <a href="gallery.html">GALLERY</a>
+                <a href="blog.html">BLOG</a>
+                <a href="team.html">OUR TEAM</a>
+                <a href="career.html">CAREER</a>
+            </nav>
+            <div class="support-btn-container">
+                <a href="signup.html" class="support-btn btn-ghost">Sign Up</a>
+                <a href="support.html" class="support-btn">Support</a>
+            </div>
+        </header>
+
+        <main class="career-page-main">
+            <div class="career-container">
+                <h1 class="career-title">Join the Org and Aura Team</h1>
+                <p class="career-subtitle">
+                    We are actively hiring! Please fill out the form below.
+                </p>
+
+                <form action="#" method="POST" class="career-form">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input
+                            type="text"
+                            name="name"
+                            required
+                            placeholder="Enter Your Full Name"
+                        />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Mobile Number</label>
+                        <input
+                            type="tel"
+                            name="mobile"
+                            required
+                            placeholder="Enter Your Mobile Number"
+                        />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input
+                            type="email"
+                            name="email"
+                            required
+                            placeholder="Enter Your Email Address"
+                        />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Physical Address</label>
+                        <textarea
+                            name="address"
+                            rows="3"
+                            required
+                            placeholder="Your Street, Area, City, Country"
+                        ></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Your Top Skills</label>
+                        <input
+                            type="text"
+                            name="skills"
+                            required
+                            placeholder="e.g., Research, Marketing"
+                        />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Select Department</label>
+                        <select name="domain" required>
+                            <option value="" disabled selected>
+                                -- Choose a Department --
+                            </option>
+                            <option value="Research And Development">
+                                Research And Development
+                            </option>
+                            <option value="Digital Marketing">
+                                Digital Marketing
+                            </option>
+                            <option value="UI/UX Design">UI/UX Design</option>
+                            <option value="Vido Editing">Video Editing</option>
+                            <option value="Social Media Page Handling">
+                                Social Media Page Handling
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Role Type</label>
+                        <select name="role_type" id="role_type" required>
+                            <option value="" disabled selected>
+                                -- Choose Role Type --
+                            </option>
+                            <option value="Full-Time">Full-Time</option>
+                            <option value="Part-Time">Part-Time</option>
+                            <option value="Intern">Intern</option>
+                        </select>
+                    </div>
+
+                    <div
+                        class="form-group"
+                        id="duration_group"
+                        style="display: none"
+                    >
+                        <label>Internship Duration</label>
+                        <select name="duration" id="duration">
+                            <option value="" disabled selected>
+                                -- Choose Duration --
+                            </option>
+                            <option value="30 Days">30 Days</option>
+                            <option value="60 Days">60 Days</option>
+                            <option value="180 Days">180 Days</option>
+                        </select>
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="support-btn"
+                        style="
+                            width: 100%;
+                            border: none;
+                            cursor: pointer;
+                            margin-top: 15px;
+                            font-size: 1.1rem;
+                        "
+                    >
+                        Submit Application
+                    </button>
+                </form>
+            </div>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <div class="social-links"></div>
+                <p>&copy; 2026 Org and Aura. All Rights Reserved.</p>
+            </div>
+        </footer>
+
+        <script>
+            document
+                .getElementById("role_type")
+                .addEventListener("change", function () {
+                    var durationGroup =
+                        document.getElementById("duration_group");
+                    var durationSelect = document.getElementById("duration");
+
+                    if (this.value === "Intern") {
+                        durationGroup.style.display = "block";
+                        durationSelect.setAttribute("required", "required");
+                    } else {
+                        durationGroup.style.display = "none";
+                        durationSelect.removeAttribute("required");
+                        durationSelect.value = "";
+                    }
+                });
+        </script>
+    </body>
+</html>

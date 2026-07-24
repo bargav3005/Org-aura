@@ -1,0 +1,1101 @@
+/* ========================================================
+   1. COLOR PALETTE & VARIABLES (Bright Metallic Gold)
+   ======================================================== */
+:root {
+    --primary-gold: #e5c05c; /* A brighter, luminous metallic gold */
+    --light-beige: #f4e9d8; /* Brightened beige for stronger contrast */
+    --dark-gold: #a8823a; /* A rich, warm bronze to keep the gradient metallic */
+    --bg-color: #080605;
+    --card-bg: #1a1411;
+    --text-main: #f2ebe1;
+    --text-light: #b8a99a;
+    --brown-border: #3d2b1f;
+}
+
+/* ========================================================
+   2. GLOBAL RESET & LAYOUT & ANIMATIONS
+   ======================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+
+    /* NEW: WhatsApp-Style Creative Gold Doodle Pattern (BRIGHTER) */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg stroke='%23E5C05C' stroke-width='1.5' fill='none' stroke-opacity='0.15' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Eco Leaf --%3E%3Cpath d='M25 25 C 35 15, 45 25, 35 35 C 25 45, 15 35, 25 25 Z'/%3E%3Cpath d='M20 40 L 25 35'/%3E%3C!-- Sparkle/Star --%3E%3Cpath d='M110 30 L 112 38 L 120 40 L 112 42 L 110 50 L 108 42 L 100 40 L 108 38 Z'/%3E%3C!-- Tech Nodes/Circles --%3E%3Ccircle cx='80' cy='80' r='4'/%3E%3Ccircle cx='80' cy='80' r='8' stroke-dasharray='2 4'/%3E%3Ccircle cx='20' cy='110' r='2'/%3E%3Ccircle cx='130' cy='100' r='1.5'/%3E%3C!-- Doodle Squiggles --%3E%3Cpath d='M10 70 C 15 65, 25 75, 30 70 C 35 65, 45 75, 50 70'/%3E%3Cpath d='M120 120 C 110 130, 130 140, 120 150'/%3E%3C!-- Plus Sign --%3E%3Cpath d='M50 120 L 60 120 M 55 115 L 55 125'/%3E%3C!-- Abstract Drop --%3E%3Cpath d='M85 15 C 80 25, 90 25, 85 15 Z'/%3E%3C/g%3E%3C/svg%3E");
+
+    /* Locks the background in place so the content glides over it smoothly */
+    background-attachment: fixed;
+
+    color: var(--text-main);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Smooth Fade-In Animation for all page loads */
+@keyframes smoothFade {
+    0% {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+main {
+    padding: 100px 5% 50px;
+    flex: 1;
+    animation: smoothFade 0.8s ease-out forwards;
+}
+
+/* --- TYPOGRAPHY --- */
+h1 {
+    color: var(--light-beige);
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 10px rgba(212, 175, 55, 0.15);
+}
+
+h2 {
+    color: var(--primary-gold);
+    font-size: 2.3rem;
+    text-align: center;
+    margin-bottom: 40px;
+    letter-spacing: 1px;
+}
+
+/* ========================================================
+   3. NAVIGATION (FROSTED GLASS HEADER)
+   ======================================================== */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    /* Frosted glass effect with a warm tint */
+    background-color: rgba(8, 6, 5, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    padding: 0 2%;
+    height: 70px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+}
+.logo {
+    width: 25%;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+.logo img {
+    max-height: 50px;
+    width: auto;
+    border-radius: 4px;
+}
+nav {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+}
+nav a {
+    text-decoration: none;
+    color: var(--text-main);
+    font-weight: 600;
+    margin: 0 15px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+/* Gold underline animation on hover */
+nav a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--primary-gold);
+    transition: width 0.3s ease;
+}
+nav a:hover {
+    color: var(--primary-gold);
+}
+nav a:hover::after {
+    width: 100%;
+}
+
+/* Widened to 25% and added a gap to hold two buttons */
+.support-btn-container {
+    width: 25%;
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+}
+.support-btn-container .support-btn {
+    min-width: 100px;
+    padding: 8px 20px;
+}
+
+/* ========================================================
+   4. BUTTONS (WITH GLOW EFFECTS)
+   ======================================================== */
+.support-btn {
+    background: linear-gradient(135deg, var(--primary-gold), var(--dark-gold));
+    color: #1a1411; /* Deep brown text on gold buttons for contrast */
+    padding: 15px 0;
+    min-width: 150px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: none;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+}
+.support-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+}
+.btn-ghost {
+    background: transparent;
+    color: var(--primary-gold);
+    border: 2px solid var(--primary-gold);
+    box-shadow: none;
+}
+.btn-ghost:hover {
+    background: var(--primary-gold);
+    color: #1a1411;
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+}
+.btn-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* ========================================================
+   5. HOME PAGE & SLIDESHOW
+   ======================================================== */
+.home-container {
+    text-align: center;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+.hero-section {
+    margin-bottom: 40px;
+}
+
+.slider-container {
+    width: 100%;
+    max-width: 900px;
+    height: 450px;
+    margin: 40px auto;
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.9);
+    position: relative;
+    background-color: var(--card-bg);
+    border: 1px solid var(--brown-border);
+}
+.slider-wrapper {
+    width: 500%;
+    height: 100%;
+    display: flex;
+    animation: slide5 20s infinite ease-in-out;
+}
+.slide {
+    width: 20%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-main);
+    background: linear-gradient(
+        to bottom,
+        #1a1411,
+        #080605
+    ); /* Premium brown-to-black gradient */
+}
+.slide h3 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    color: var(--light-beige);
+}
+.slide p {
+    font-size: 1.2rem;
+    color: var(--text-light);
+}
+
+@keyframes slide5 {
+    0%,
+    15% {
+        transform: translateX(0);
+    }
+    20%,
+    35% {
+        transform: translateX(-20%);
+    }
+    40%,
+    55% {
+        transform: translateX(-40%);
+    }
+    60%,
+    75% {
+        transform: translateX(-60%);
+    }
+    80%,
+    95% {
+        transform: translateX(-80%);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
+.mission-section {
+    margin-top: 50px;
+    padding: 40px;
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    border: 1px solid var(--brown-border);
+}
+
+/* ========================================================
+   6. PRODUCT PAGE
+   ======================================================== */
+.product-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: left;
+}
+.product-visual {
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.product-info {
+    flex: 1;
+    min-width: 300px;
+}
+.product-info h3 {
+    color: var(--light-beige);
+    margin-top: 20px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--primary-gold);
+    padding-bottom: 5px;
+    display: inline-block;
+}
+.product-info ul {
+    margin-left: 20px;
+    margin-bottom: 15px;
+    color: var(--text-light);
+}
+.product-info p {
+    margin-bottom: 15px;
+    color: var(--text-light);
+}
+
+/* ========================================================
+   7. GALLERY PAGE
+   ======================================================== */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+.gallery-item {
+    background-color: var(--card-bg);
+    height: 200px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-light);
+    transition: all 0.4s ease;
+    border: 1px solid var(--brown-border);
+    cursor: pointer;
+}
+.gallery-item:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: var(--primary-gold);
+    color: var(--primary-gold);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.8);
+}
+
+/* ========================================================
+   9. OUR TEAM PAGE
+   ======================================================== */
+.team-container,
+.interns-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto 50px;
+}
+.team-member {
+    width: 250px;
+    height: 320px;
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: var(--card-bg);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+    text-align: center;
+    border: 1px solid var(--brown-border);
+    transition: transform 0.3s ease;
+}
+.team-member:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(212, 175, 55, 0.15);
+}
+.team-img {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #241a14, #080605);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-light);
+}
+.team-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.team-portfolio {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(10, 8, 7, 0.95);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: all 0.4s ease;
+    padding: 20px;
+    border: 1px solid var(--primary-gold);
+    border-radius: 16px;
+}
+.team-member:hover .team-portfolio {
+    opacity: 1;
+}
+.team-portfolio h3 {
+    color: var(--light-beige);
+    margin-bottom: 5px;
+}
+
+/* ========================================================
+   10. FORMS & SUPPORT
+   ======================================================== */
+.contact-card {
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: 16px;
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    border-top: 5px solid var(--primary-gold);
+}
+.contact-card p {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: var(--text-light);
+}
+
+.form-container {
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: 16px;
+    max-width: 600px;
+    margin: 0 auto;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8);
+    border: 1px solid var(--brown-border);
+}
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text-main);
+    letter-spacing: 0.5px;
+}
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid var(--brown-border);
+    border-radius: 8px;
+    font-size: 1rem;
+    color: var(--text-main);
+    background-color: #080605;
+    transition: all 0.3s ease;
+}
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-gold);
+    background-color: #120e0b;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+}
+
+/* ========================================================
+   LEARN MORE PAGE (PREMIUM INFO BOXES)
+   ======================================================== */
+.learnmore-container {
+    max-width: 850px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 40px; /* Space between the two boxes */
+}
+
+.info-box {
+    background-color: var(--card-bg);
+    padding: 50px 60px;
+    border-radius: 15px;
+    border: 1px solid var(--brown-border);
+    border-top: 5px solid var(--primary-gold); /* Thick gold accent line */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    text-align: center; /* Centers the text perfectly */
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Premium gold floating glow effect on hover */
+.info-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(229, 192, 92, 0.15);
+}
+
+.info-box h3 {
+    color: var(--primary-gold);
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.info-box p {
+    color: var(--text-main);
+    font-size: 1.15rem;
+    line-height: 1.8;
+}
+
+/* ========================================================
+   11. FOOTER
+   ======================================================== */
+footer {
+    background-color: #080605;
+    color: var(--text-light);
+    text-align: center;
+    padding: 40px 5% 25px;
+    margin-top: auto;
+    border-top: 1px solid var(--brown-border);
+    letter-spacing: 1px;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+}
+
+.social-links {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%; /* Makes the buttons perfect circles */
+    background-color: var(--card-bg);
+    border: 1px solid var(--brown-border);
+    color: var(--text-light);
+    transition: all 0.3s ease;
+}
+
+.social-links a svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor; /* Forces the SVG to match the text color */
+    transition: transform 0.3s ease;
+}
+
+/* The Premium Gold Hover Effect */
+.social-links a:hover {
+    background-color: var(--primary-gold);
+    border-color: var(--primary-gold);
+    color: #080605; /* Changes icon color to deep espresso on hover */
+    box-shadow: 0 5px 20px rgba(229, 192, 92, 0.4); /* Gold glow */
+    transform: translateY(-5px); /* Lifts the button up */
+}
+
+.social-links a:hover svg {
+    transform: scale(1.15); /* Slightly enlarges the icon inside the button */
+}
+
+/* --- GALLERY GRID --- */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    padding: 20px 5%;
+}
+
+.gallery-item {
+    position: relative;
+    width: 100%;
+    height: 300px; /* Fixed height so all gallery blocks match */
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    background-color: #1a1a1a;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+/* The dark hover effect with the expand icon */
+.gallery-item .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1); /* Zoom effect */
+}
+
+.gallery-item:hover .overlay {
+    opacity: 1; /* Show dark overlay on hover */
+}
+
+.fullscreen-icon {
+    color: var(--gold-color);
+    font-size: 3rem;
+    font-style: normal;
+}
+
+/* --- FULLSCREEN LIGHTBOX --- */
+.lightbox {
+    display: none; /* Hidden until clicked */
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9); /* Dark background */
+    justify-content: center;
+    align-items: center;
+}
+
+.lightbox-content {
+    max-width: 90%;
+    max-height: 90%;
+    border: 2px solid var(--gold-color);
+    border-radius: 5px;
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.2);
+    animation: zoomIn 0.3s ease; /* Quick pop-in animation */
+}
+
+.close-lightbox {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    color: white;
+    font-size: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close-lightbox:hover {
+    color: var(--gold-color);
+}
+
+@keyframes zoomIn {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* ==========================================================================
+   ABOUT US PAGE STYLES
+   ========================================================================== */
+
+/* Hero Section */
+.about-hero {
+    text-align: center;
+    padding: 80px 20px 60px 20px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.gold-subtitle {
+    color: var(--primary-gold);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 1rem;
+    margin-bottom: 15px;
+}
+
+.about-title {
+    font-size: 3.5rem;
+    line-height: 1.2;
+    margin-bottom: 25px;
+    color: var(--text-main);
+}
+
+.gold-text {
+    color: var(--primary-gold);
+}
+
+.about-hero-text {
+    font-size: 1.2rem;
+    color: var(--text-light);
+    line-height: 1.8;
+}
+
+/* Story Sections (Split Layout) */
+.about-story-section {
+    max-width: 1200px;
+    margin: 0 auto 80px auto;
+    padding: 0 5%;
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+}
+
+.story-block {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    background: rgba(10, 10, 10, 0.6);
+    padding: 40px;
+    border-radius: 16px;
+    border: 1px solid var(--brown-border);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.story-block.reverse-block {
+    flex-direction: row-reverse;
+}
+
+.story-text {
+    flex: 1;
+}
+
+.story-text h2 {
+    text-align: left;
+    margin-bottom: 20px;
+    font-size: 2.2rem;
+}
+
+.story-text p {
+    color: var(--text-light);
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.story-image {
+    flex: 1;
+    max-width: 500px;
+}
+
+.story-image img {
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid var(--primary-gold);
+    box-shadow: 0 15px 30px rgba(229, 192, 92, 0.15);
+}
+
+/* Mobile responsiveness for the story blocks */
+@media (max-width: 900px) {
+    .story-block,
+    .story-block.reverse-block {
+        flex-direction: column;
+        text-align: center;
+    }
+    .story-text h2 {
+        text-align: center;
+    }
+}
+
+/* Core Values Section */
+.core-values-section {
+    max-width: 1200px;
+    margin: 0 auto 100px auto;
+    padding: 0 5%;
+}
+
+.center-title {
+    color: var(--primary-gold);
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.value-card {
+    background: var(--card-bg);
+    padding: 40px 30px;
+    border-radius: 12px;
+    border: 1px solid var(--brown-border);
+    border-top: 4px solid var(--primary-gold);
+    text-align: center;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.value-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(229, 192, 92, 0.15);
+}
+
+.value-icon {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: rgba(229, 192, 92, 0.2); /* Ghost gold text for numbers */
+    margin-bottom: 15px;
+    font-family: monospace;
+}
+
+.value-card h3 {
+    color: var(--text-main);
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+}
+
+.value-card p {
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+/* Final CTA Section */
+.about-cta {
+    text-align: center;
+    background: linear-gradient(to top, rgba(229, 192, 92, 0.05), transparent);
+    padding: 60px 20px;
+    border-top: 1px solid var(--brown-border);
+    margin-bottom: -50px; /* Pulls it flush to the footer */
+}
+
+.about-cta h2 {
+    margin-bottom: 15px;
+}
+
+.about-cta p {
+    color: var(--text-light);
+    max-width: 600px;
+    margin: 0 auto 30px auto;
+    font-size: 1.1rem;
+}
+
+/* ==========================================================================
+   ORG & AURA 5-BOX RESPONSIVE GRID STYLE SECTION
+   ========================================================================== */
+
+.blog-page-main h2.blog-main-title {
+    text-align: center;
+    color: #d4af37; /* Clean Gold Heading Accent */
+    margin-top: 60px;
+    margin-bottom: 30px;
+    font-size: 2.5rem;
+}
+
+/* Core grid initialization wrapper */
+.blog-container {
+    display: grid;
+    /* Grid Engine: Places 3 items per row on screens, and wraps smoothly down to 2 or 1 as viewports scale */
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto 80px auto;
+    padding: 0 20px;
+}
+
+/* Individual grid post card container blocks */
+.blog-post {
+    background: rgba(
+        10,
+        10,
+        10,
+        0.85
+    ); /* Dark layout accent matching your branding theme */
+    border: 1px solid #3e2723; /* Dark brown baseline design structural stroke */
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column; /* Vertical card composition track */
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Card hover animation mechanics */
+.blog-post:hover {
+    transform: translateY(
+        -10px
+    ); /* Lifts content blocks gently off the baseline tracking grid */
+    border-color: #d4af37; /* Gold boundary glow execution */
+    box-shadow: 0px 10px 30px rgba(160, 82, 45, 0.2);
+}
+
+/* Text and tracking logic inside individual cards */
+.blog-content {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Aligns read-more layout buttons dynamically across varying text block margins */
+}
+
+.blog-content h3 {
+    color: #e5c158;
+    margin-bottom: 10px;
+    font-size: 1.4rem;
+}
+
+.blog-content p.blog-meta {
+    font-size: 0.9rem;
+    color: #d4af37;
+    margin-bottom: 15px;
+}
+
+.blog-content p {
+    color: #cccccc;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* Read More Link Styling */
+.blog-content a {
+    margin-top: auto; /* Pushes structural links to snap cleanly along standard row tracks */
+    color: #d4af37;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.blog-content a:hover {
+    text-decoration: underline;
+}
+
+/* Image containment rules prevents dimensions from buckling or stretching out of scale */
+.blog-image {
+    width: 100%;
+    border-top: 1px solid #3e2723;
+}
+
+.blog-image img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover; /* Crops image structures uniformly inside matching visual blocks */
+    display: block;
+}
+
+/* ==========================================================================
+   CAREERS PAGE STYLES
+   ========================================================================== */
+.career-page-main {
+    padding: 120px 20px 80px 20px;
+    text-align: center;
+}
+
+.career-container {
+    max-width: 650px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    padding: 50px 40px;
+    border-radius: 16px;
+    border: 1px solid var(--brown-border);
+    border-top: 5px solid var(--primary-gold); /* Thick gold accent line */
+    box-shadow: 0px 15px 40px rgba(0, 0, 0, 0.6);
+}
+
+.career-title {
+    color: var(--primary-gold);
+    margin-bottom: 10px;
+    font-size: 2.2rem;
+}
+
+.career-subtitle {
+    color: var(--text-light);
+    margin-bottom: 35px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+/* Form Layout inside the box */
+.career-form .form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.career-form .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-main);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    font-size: 0.95rem;
+}
+
+/* Form Input Fields */
+.career-form .form-group input,
+.career-form .form-group select,
+.career-form .form-group textarea {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--bg-color); /* Deep Espresso */
+    border: 1px solid var(--brown-border);
+    color: var(--text-main);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+/* Active Glow Effect on Inputs */
+.career-form .form-group input:focus,
+.career-form .form-group select:focus,
+.career-form .form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-gold);
+    box-shadow: 0 0 10px rgba(229, 192, 92, 0.2);
+}
+
+/* --- DROPDOWN MENU STYLES --- */
+
+/* Dropdown Container */
+.dropdown {
+    position: relative;
+    display: inline-block;
+
+    /* THE FIX: This manually pushes the HOME and GALLERY tabs slightly further away */
+    margin: 0 10px;
+}
+
+/* The 'PRODUCT ▾' text acting as the button */
+.dropbtn {
+    cursor: pointer;
+    text-transform: uppercase;
+    font-weight: inherit;
+    padding: 10px 0;
+    transition: color 0.3s ease;
+}
+
+/* The hidden dropdown menu box */
+/* The hidden dropdown menu box */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #1a1a1a;
+    min-width: 220px;
+    box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    top: 100%;
+    left: 0;
+    overflow: hidden;
+
+    /* FIX: Removed margin-top. Added a transparent border to create a safe bridge for your cursor */
+    border-top: 10px solid transparent;
+    background-clip: padding-box;
+}
+
+/* Links inside the dropdown */
+.dropdown-content a {
+    color: #ffffff !important;
+    padding: 14px 20px;
+    text-decoration: none;
+    display: block;
+    font-size: 0.95rem;
+    text-transform: none; /* Keeps product names readable */
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+/* Hover effect for the links inside the dropdown */
+.dropdown-content a:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(
+        --primary-gold,
+        #d4af37
+    ) !important; /* Highlights in gold on hover */
+}
+
+/* Show the dropdown menu when hovering over the .dropdown container */
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* Optional: Highlight the main 'PRODUCT ▾' tab when the dropdown is open */
+.dropdown:hover .dropbtn {
+    color: var(--primary-gold, #d4af37);
+}

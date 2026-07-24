@@ -9,6 +9,9 @@ The application is built using a lightweight and reliable web technology stack, 
 
 I've also tried publishing the website on netlify, where just a progress of my work will reflect.
 
+<img width="1528" height="732" alt="image" src="https://github.com/user-attachments/assets/9d91be28-e8e8-4d34-ab18-c28d8010d562" />
+
+
 TECHSTACK :-
 
 Frontend:
@@ -22,6 +25,12 @@ PHP – Server-side scripting, form handling, and database communication
 Database:
 MySQL – Stores and manages dynamic website content and application data
 
+<img width="1536" height="818" alt="image" src="https://github.com/user-attachments/assets/3b166a5e-59e9-4eff-831e-c6242454a83a" />
+
+<img width="1531" height="767" alt="image" src="https://github.com/user-attachments/assets/9d51897d-b6ad-496b-8c1a-daf8377fb324" />
+
+
+
 PROJECT GOAL :-
 This project aims to:
 
@@ -31,10 +40,14 @@ Present the company's products and services effectively
 Integrate dynamic content through PHP and MySQL
 Build a scalable foundation for future enhancements
 
+
 FUTURE ADD ONS :-
 
 Integrating Auth using google.auth
 Expansion of the database and upgrading the structure
 Making it much interactive and attractive as per the client's wish/requirements
+
+<img width="1533" height="725" alt="image" src="https://github.com/user-attachments/assets/2ca66398-00f4-4ebf-ab26-1d748f68d35d" />
+
 
 
